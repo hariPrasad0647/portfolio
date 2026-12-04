@@ -1,6 +1,6 @@
 import { SiExpress, SiNextdotjs } from "react-icons/si";
 import { ReactRouterDomIcon } from "@/components/icons";
-import { type SkillsShowcaseProps } from "@/components/skills/skills-showcase";
+import { type SkillGroup } from "@/utility/types";
 
 // Languages
 import HtmlSvg from "@/public/icons/html.svg";
@@ -27,7 +27,7 @@ import GitSvg from "@/public/icons/git.svg";
 
 import PostmanSvg from "@/public/icons/postman.svg";
 
-export const SKILLS_DATA: SkillsShowcaseProps["skills"] = [
+export const SKILLS_DATA: SkillGroup[] = [
   {
     sectionName: "Languages",
     skills: [

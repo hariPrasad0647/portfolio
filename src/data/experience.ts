@@ -1,6 +1,6 @@
-import { type ExperienceShowcaseListItemProps } from "@/components/experience/experience-showcase-list-item";
+import { type TimelineItem } from "@/utility/types";
 
-export const EXPERIENCE: ExperienceShowcaseListItemProps[] = [
+export const EXPERIENCE: TimelineItem[] = [
   {
     title: "Node.js Developer",
     organisation: {

@@ -1,7 +1,7 @@
 import { Dispatch, Fragment, SetStateAction, useState } from "react";
 
 import { Dialog, Transition } from "@headlessui/react";
-import { MailIcon, XIcon } from "lucide-react";
+import { XIcon } from "lucide-react";
 
 import ContactForm, {
   type ContactFormValues,
@@ -38,7 +38,7 @@ export default function ContactFormModal({
         setToastState({
           type: "success",
           value: true,
-          message: "Successfully sent email",
+          message: "Message sent — I'll get back to you soon",
         });
         setShowModal(false);
       } else {
@@ -47,61 +47,74 @@ export default function ContactFormModal({
           value: true,
           message:
             response.status === 429
-              ? "Rate Limiter: Only 5 email per hour"
-              : "Oop! Unable to send email",
+              ? "Rate limit: only 5 emails per hour"
+              : "Oops! Unable to send email",
         });
       }
     } catch {
       setToastState({
         type: "failure",
         value: true,
-        message: "Oop! Unable to send email",
+        message: "Oops! Unable to send email",
       });
     }
     setIsSendingMail(false);
   };
+
   return (
     <>
       <Transition show={showModal} as={Fragment}>
         <Dialog
           as="div"
-          className="z-[999999]"
+          className="relative z-[200]"
           onClose={() => setShowModal(false)}
         >
           <Transition.Child
             as={Fragment}
-            enter="ease-out duration-300"
+            enter="ease-out duration-500"
             enterFrom="opacity-0"
             enterTo="opacity-100"
-            leave="ease-in duration-200"
+            leave="ease-in duration-300"
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="fixed inset-0 bg-zinc-600/30 backdrop-blur-md" />
+            <div className="fixed inset-0 bg-background/70 backdrop-blur-md" />
           </Transition.Child>
-          <div className="fixed inset-0 z-[9999] flex items-center justify-center">
+
+          {/* Slide-in drawer from the right */}
+          <div className="fixed inset-0 flex justify-end">
             <Transition.Child
               as={Fragment}
-              enter="ease-out duration-300"
-              enterFrom="opacity-0 top-full"
-              enterTo="opacity-100 top-16"
-              leave="ease-in duration-200"
-              leaveFrom="opacity-100 top-16"
-              leaveTo="opacity-0 top-full"
+              enter="transform transition ease-[cubic-bezier(0.16,1,0.3,1)] duration-700"
+              enterFrom="translate-x-full"
+              enterTo="translate-x-0"
+              leave="transform transition ease-in duration-300"
+              leaveFrom="translate-x-0"
+              leaveTo="translate-x-full"
             >
-              <Dialog.Panel className="absolute m-4 w-[95%] max-w-xl overflow-y-auto rounded-2xl border-2 border-accent/20 bg-accent px-6 py-8 shadow-lg shadow-accent/10 md:px-10 md:py-16">
-                <div className="flex items-center justify-between">
-                  <Dialog.Title className="flex items-center gap-1 text-2xl font-semibold text-background sm:gap-2 md:text-4xl">
-                    <MailIcon className="h-8 w-8 sm:h-10 sm:w-10" />
-                    <span>Send Message</span>
-                  </Dialog.Title>
+              <Dialog.Panel className="relative flex h-full w-full max-w-xl flex-col overflow-y-auto bg-foreground px-6 py-8 text-background sm:rounded-l-[2rem] sm:px-10 sm:py-12">
+                <div className="flex items-start justify-between gap-6">
+                  <div>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-background/60">
+                      (Contact) — Say hello
+                    </span>
+                    <Dialog.Title className="mt-4 font-display text-4xl font-bold leading-none sm:text-6xl">
+                      Let&apos;s talk
+                      <span className="text-accent">.</span>
+                    </Dialog.Title>
+                  </div>
                   <button
-                    className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-accent bg-background p-2 text-sm text-accent transition-transform hover:scale-[1.05] hover:bg-background"
+                    aria-label="Close contact form"
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-background/20 transition-all duration-300 hover:rotate-90 hover:border-accent hover:bg-accent hover:text-accent-foreground"
                     onClick={() => setShowModal(false)}
                   >
-                    <XIcon className="h-full w-full text-accent" />
+                    <XIcon className="h-5 w-5" />
                   </button>
                 </div>
+                <p className="mt-4 max-w-sm text-sm text-background/60">
+                  Have a project, a role, or just a question? Drop a message and
+                  it lands straight in my inbox.
+                </p>
                 <ContactForm
                   isSubmitting={isSendingMail}
                   handleSubmit={handleSubmit}

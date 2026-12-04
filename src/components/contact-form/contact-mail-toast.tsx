@@ -27,22 +27,22 @@ export default function ContactMailToast({
       duration={3000}
       onClose={() => showToast((prev) => ({ ...prev, value: false }))}
       className={classNames(
-        "fixed right-4 top-6 z-[9999] rounded-lg bg-accent px-4 py-2 font-semibold text-white shadow-xl",
+        "fixed bottom-6 left-1/2 z-[9999] -translate-x-1/2 rounded-full px-5 py-3 font-medium text-white shadow-2xl",
         toastState.type === "success"
-          ? "bg-teal-500"
+          ? "bg-emerald-600"
           : toastState.type === "warning"
-          ? "bg-yellow-500"
+          ? "bg-amber-600"
           : "bg-red-600",
       )}
     >
-      <div className="flex w-full max-w-xs items-center gap-2">
+      <div className="flex w-full max-w-md items-center gap-2">
         {toastState.type === "success" ? (
-          <CircleCheckIcon className="h-6 w-6 md:h-8 md:w-8" />
+          <CircleCheckIcon className="h-5 w-5 shrink-0" />
         ) : (
-          <TriangleAlertIcon className="h-6 w-6 md:h-8 md:w-8" />
+          <TriangleAlertIcon className="h-5 w-5 shrink-0" />
         )}
 
-        <span className="text-sm md:text-xl">{toastState.message}</span>
+        <span className="text-sm">{toastState.message}</span>
       </div>
     </CustomToast>
   ) : null;

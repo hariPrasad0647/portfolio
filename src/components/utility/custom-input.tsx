@@ -11,7 +11,7 @@ const CustomInput = forwardRef<HTMLInputElement, InputProps>(
         ref={ref}
         {...props}
         className={classNames(
-          "w-full rounded-lg border-none bg-background font-semibold text-accent placeholder:font-normal placeholder:text-zinc-400 focus-within:border-2 focus-within:border-accent focus-within:ring-accent",
+          "mt-2 w-full border-0 bg-transparent px-0 text-base text-background placeholder:text-background/30 focus:ring-0 sm:text-lg",
           className,
         )}
       />

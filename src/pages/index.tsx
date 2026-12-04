@@ -1,14 +1,17 @@
 import { NextSeo } from "next-seo";
-import LandingHero from "@/components/landing-hero";
-import SkillsShowcase from "@/components/skills/skills-showcase";
-import ProjectShowcase from "@/components/projects/project-showcase";
-import { PROJECT_SHOWCASE } from "@/data/projects";
-import { SKILLS_DATA } from "@/data/skills";
+
+import PageTransition from "@/components/page-transition";
+import Hero from "@/components/home/hero";
+import TechMarquee from "@/components/home/tech-marquee";
+import Intro from "@/components/home/intro";
+import Capabilities from "@/components/home/capabilities";
+import Toolbox from "@/components/home/toolbox";
+import SelectedWork from "@/components/home/selected-work";
 import { siteMetadata } from "@/data/siteMetaData.mjs";
 
 export default function Home() {
   return (
-    <>
+    <PageTransition label="Home">
       <NextSeo
         title="Hari Prasad | Software Developer"
         description="Explore the professional portfolio of Hari Prasad, a skilled Software Developer with 2 years of hands-on experience. Discover innovative projects, expertise in modern web technologies, and a passion for creating seamless user experiences."
@@ -38,11 +41,12 @@ export default function Home() {
           },
         ]}
       />
-
-      <LandingHero />
-      <SkillsShowcase skills={SKILLS_DATA} />
-      <ProjectShowcase projects={PROJECT_SHOWCASE} />
-    </>
+      <Hero />
+      <TechMarquee />
+      <Intro />
+      <Capabilities />
+      <Toolbox />
+      <SelectedWork />
+    </PageTransition>
   );
 }
-//change

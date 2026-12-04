@@ -1,6 +1,6 @@
-import { type ExperienceShowcaseListItemProps } from "@/components/experience/experience-showcase-list-item";
+import { type TimelineItem } from "@/utility/types";
 
-export const EDUCATION: ExperienceShowcaseListItemProps[] = [
+export const EDUCATION: TimelineItem[] = [
   {
     title: "Full Stack Web Development Program",
     organisation: {
