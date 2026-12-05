@@ -1,17 +1,15 @@
 import { NextSeo } from "next-seo";
 
 import Hero from "@/components/sections/hero";
+import Ribbon from "@/components/sections/ribbon";
 import About from "@/components/sections/about";
 import Work from "@/components/sections/work";
 import Services from "@/components/sections/services";
 import Journey from "@/components/sections/journey";
 import Contact from "@/components/sections/contact";
-import { useReveal } from "@/hooks/useReveal";
 import { siteMetadata } from "@/data/siteMetaData.mjs";
 
 export default function Home() {
-  useReveal();
-
   return (
     <>
       <NextSeo
@@ -38,6 +36,7 @@ export default function Home() {
         ]}
       />
       <Hero />
+      <Ribbon />
       <About />
       <Work />
       <Services />

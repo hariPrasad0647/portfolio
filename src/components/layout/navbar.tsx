@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 
 import ThemeToggle from "@/components/ui/theme-toggle";
-import { Mug } from "@/components/ui/doodles";
+import MiniMug from "@/components/art/mini-mug";
+import { StarGlyph } from "@/components/art/shapes";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 
 export const NAV_LINKS = [
@@ -17,7 +19,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -31,24 +33,31 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6">
+    <motion.header
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="sticky top-0 z-40 px-3 pt-3 sm:px-6"
+    >
       <nav
         aria-label="Main"
-        className={`container-cozy flex h-16 items-center justify-between rounded-full border transition-all duration-300 sm:px-6 ${
+        className={`container-cozy flex h-[4.25rem] items-center justify-between rounded-full border-[3px] transition-all duration-300 sm:px-5 ${
           scrolled || open
-            ? "bg-card/85 border-line shadow-cozy backdrop-blur-md"
+            ? "border-outline bg-card/90 shadow-retro backdrop-blur-md"
             : "border-transparent"
         }`}
       >
         <Link
           href="/"
-          className="group flex items-center gap-2 font-serif text-2xl font-semibold"
+          className="group flex items-center gap-1.5"
           onClick={() => setOpen(false)}
+          aria-label="Hari Prasad, home"
         >
-          <Mug className="h-9 w-9 transition-transform group-hover:-rotate-6" />
-          <span>
-            hari<span className="text-clay">.</span>
+          <MiniMug className="h-11 w-11 transition-transform duration-300 group-hover:-rotate-12" />
+          <span className="font-display text-[2rem] leading-none tracking-wide">
+            Hari
           </span>
+          <StarGlyph className="h-4 w-4 text-orange transition-transform duration-500 group-hover:rotate-[144deg]" />
         </Link>
 
         <ul className="hidden items-center gap-1 md:flex">
@@ -56,22 +65,26 @@ export default function Navbar() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="rounded-full px-4 py-2 font-semibold text-ink-soft transition hover:bg-paper-deep hover:text-ink"
+                className="group relative px-4 py-2 font-display text-[1.35rem] tracking-[0.08em] text-ink-soft transition-colors hover:text-ink"
               >
                 {link.label}
+                <span className="absolute inset-x-4 bottom-1 h-[3px] origin-left scale-x-0 rounded-full bg-orange transition-transform duration-300 group-hover:scale-x-100" />
               </Link>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <ThemeToggle />
-          <Link href="/#contact" className="btn-primary hidden sm:inline-flex">
-            Say hello
+          <Link
+            href="/#contact"
+            className="btn-primary hidden py-1.5 text-lg sm:inline-flex"
+          >
+            Get in touch
           </Link>
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-full border border-line bg-card md:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border-[2.5px] border-outline bg-card shadow-retro-sm md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -86,28 +99,40 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {open && (
-        <div
-          id="mobile-menu"
-          className="container-cozy mt-2 rounded-[1.75rem] border border-line bg-card p-3 shadow-lift md:hidden"
-        >
-          <ul className="flex flex-col">
-            {[...NAV_LINKS, { label: "Say hello", href: "/#contact" }].map(
-              (link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    className="block rounded-2xl px-4 py-3 font-serif text-xl font-semibold hover:bg-paper-deep"
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+            transition={{ duration: 0.25 }}
+            className="container-cozy mt-2 rounded-[22px] border-[3px] border-outline bg-card p-3 shadow-retro md:hidden"
+          >
+            <ul className="flex flex-col">
+              {[...NAV_LINKS, { label: "Get in touch", href: "/#contact" }].map(
+                (link, i) => (
+                  <motion.li
+                    key={link.href}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.04 * i }}
                   >
-                    {link.label}
-                  </Link>
-                </li>
-              ),
-            )}
-          </ul>
-        </div>
-      )}
-    </header>
+                    <Link
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      className="flex items-center gap-3 rounded-2xl px-4 py-3 font-display text-3xl tracking-wide hover:bg-mustard-soft"
+                    >
+                      <StarGlyph className="h-4 w-4 text-orange" />
+                      {link.label}
+                    </Link>
+                  </motion.li>
+                ),
+              )}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 }

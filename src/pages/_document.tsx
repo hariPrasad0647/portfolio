@@ -6,12 +6,12 @@ export default function Document() {
       <Head>
         <meta
           name="theme-color"
-          content="#F8F1E6"
+          content="#F7E8CF"
           media="(prefers-color-scheme: light)"
         />
         <meta
           name="theme-color"
-          content="#1E1814"
+          content="#13272A"
           media="(prefers-color-scheme: dark)"
         />
         <link rel="icon" href="/favicon.ico" />

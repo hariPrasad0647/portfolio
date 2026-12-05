@@ -1,108 +1,108 @@
-import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 
-import profile from "@/public/images/heroProfile.png";
-import { Mug, Sprig, Squiggle } from "@/components/ui/doodles";
+import HeroPoster from "@/components/art/hero-poster";
+import RotatingBadge from "@/components/art/rotating-badge";
+import { StarGlyph } from "@/components/art/shapes";
 import { ArrowIcon, PinIcon } from "@/components/ui/icons";
+import { EASE } from "@/components/ui/reveal";
+
+const LINES = [
+  { text: "I build warm," },
+  { text: "reliable", accent: true },
+  { text: "backends for" },
+  { text: "busy apps." },
+];
+
+const fadeUp = (delay: number) => ({
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.7, ease: EASE, delay },
+});
 
 export default function Hero() {
   return (
-    <section className="container-cozy grid items-center gap-14 pb-20 pt-10 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:pb-28 lg:pt-20">
-      <div>
-        <p
-          data-reveal
-          className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-1.5 text-sm font-bold text-ink-soft shadow-cozy"
-        >
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage opacity-60" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-sage" />
-          </span>
-          Available for freelance projects
-        </p>
+    <section className="relative overflow-hidden">
+      <div className="container-cozy relative grid items-center gap-14 pb-24 pt-8 sm:pt-12 lg:grid-cols-[1fr_1.05fr] lg:gap-8 lg:pb-28">
+        <div>
+          <motion.p
+            {...fadeUp(0.1)}
+            className="sticker -rotate-2 bg-[#F0D896] text-lg"
+          >
+            <StarGlyph className="mr-2 h-3.5 w-3.5 text-[#A4441A]" />
+            Hello, I&apos;m Hari
+          </motion.p>
 
-        <h1
-          data-reveal
-          style={{ ["--reveal-delay" as string]: "80ms" }}
-          className="mt-6 text-[2.6rem] font-semibold leading-[1.05] xs:text-5xl sm:text-6xl lg:text-[4.25rem]"
-        >
-          I build calm,{" "}
-          <span className="relative inline-block whitespace-nowrap text-clay">
-            reliable
-            <Squiggle className="absolute -bottom-2 left-0 h-3 w-full text-honey" />
-          </span>{" "}
-          backends for busy apps.
-        </h1>
+          <h1 className="mt-6 text-[3.6rem] leading-[0.88] xs:text-[4.2rem] sm:text-[5.5rem] xl:text-[6.4rem]">
+            {LINES.map((line, i) => (
+              <span key={line.text} className="block overflow-hidden pb-1">
+                <motion.span
+                  className={`block ${line.accent ? "grunge text-orange" : ""}`}
+                  initial={{ y: "105%" }}
+                  animate={{ y: 0 }}
+                  transition={{
+                    duration: 0.85,
+                    ease: EASE,
+                    delay: 0.2 + i * 0.1,
+                  }}
+                >
+                  {line.text}
+                </motion.span>
+              </span>
+            ))}
+          </h1>
 
-        <p
-          data-reveal
-          style={{ ["--reveal-delay" as string]: "160ms" }}
-          className="mt-7 max-w-xl text-lg text-ink-soft sm:text-xl"
-        >
-          I&apos;m <strong className="text-ink">Hari Prasad</strong>, a Node.js
-          developer at OZRIT. I build REST APIs, payment flows, and real-time
-          features with Node.js, Express, and React, for fintech, ride-booking,
-          and invoice products.
-        </p>
+          <motion.p
+            {...fadeUp(0.65)}
+            className="mt-6 max-w-lg text-lg text-ink-soft sm:text-xl"
+          >
+            I&apos;m a{" "}
+            <strong className="text-ink">Node.js developer at OZRIT</strong> in
+            Hyderabad. I build REST APIs, payment flows, and real-time features
+            with Node.js, Express, and React, for fintech, ride-booking, and
+            invoice products.
+          </motion.p>
 
-        <div
-          data-reveal
-          style={{ ["--reveal-delay" as string]: "240ms" }}
-          className="mt-9 flex flex-wrap items-center gap-3"
-        >
-          <Link href="/#work" className="btn-primary group">
-            See my work
-            <ArrowIcon className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-          </Link>
-          <Link href="/#contact" className="btn-ghost">
-            Let&apos;s talk about your project
-          </Link>
+          <motion.div
+            {...fadeUp(0.8)}
+            className="mt-9 flex flex-wrap items-center gap-4"
+          >
+            <Link href="/#work" className="btn-primary group">
+              See my work
+              <ArrowIcon className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+            </Link>
+            <Link href="/#contact" className="btn-secondary">
+              Say hello
+            </Link>
+          </motion.div>
+
+          <motion.p
+            {...fadeUp(0.95)}
+            className="mt-8 flex items-center gap-2 text-sm font-bold text-ink-soft"
+          >
+            <PinIcon className="h-4 w-4 text-rust" />
+            Hyderabad, India · Open to remote work
+          </motion.p>
         </div>
 
-        <p
-          data-reveal
-          style={{ ["--reveal-delay" as string]: "320ms" }}
-          className="mt-8 flex items-center gap-2 text-sm font-semibold text-ink-soft"
-        >
-          <PinIcon className="h-4 w-4 text-clay" />
-          Hyderabad, India · Open to remote work
-        </p>
-      </div>
-
-      {/* Polaroid + sticky note */}
-      <div
-        data-reveal
-        style={{ ["--reveal-delay" as string]: "200ms" }}
-        className="relative mx-auto w-full max-w-[22rem] sm:max-w-sm"
-      >
-        <Sprig className="absolute -left-10 -top-8 z-10 hidden h-20 w-20 -rotate-12 text-sage sm:block" />
-        <figure className="relative rotate-[3deg] rounded-md bg-[#FFFBF4] p-3 pb-14 shadow-lift transition-transform duration-500 hover:rotate-0">
-          {/* tape */}
-          <span className="absolute -top-3 left-1/2 h-7 w-28 -translate-x-1/2 -rotate-2 rounded-sm bg-[#EBD6A8]/80 shadow-sm" />
-          <div className="relative aspect-square overflow-hidden rounded-sm bg-[#F2D9B5]">
-            <Image
-              src={profile}
-              alt="Portrait of Hari Prasad, smiling"
-              fill
-              priority
-              sizes="(min-width: 640px) 384px, 90vw"
-              className="object-cover object-top mix-blend-multiply [filter:sepia(.7)_saturate(1.1)_hue-rotate(-12deg)_contrast(1.05)]"
+        <div className="relative mx-auto w-full max-w-[34rem]">
+          <HeroPoster />
+          <motion.div
+            initial={{ scale: 0, rotate: -120 }}
+            animate={{ scale: 1, rotate: -8 }}
+            transition={{
+              type: "spring",
+              stiffness: 160,
+              damping: 14,
+              delay: 1.3,
+            }}
+            className="absolute -right-2 -top-6 w-24 sm:-left-8 sm:-top-4 sm:right-auto sm:w-36"
+          >
+            <RotatingBadge
+              id="badge-freelance"
+              text="OPEN FOR FREELANCE ✦ MVPs ✦ APIs ✦ FIXES ✦ "
             />
-          </div>
-          <figcaption className="absolute bottom-3 left-5 font-serif text-xl italic text-[#5A4337]">
-            hi, I&apos;m Hari :)
-          </figcaption>
-        </figure>
-
-        <div className="absolute -bottom-14 -right-2 w-48 rotate-[5deg] rounded-sm bg-honey-soft p-4 shadow-lift transition-transform duration-500 hover:rotate-0 sm:-right-10 sm:w-52">
-          <div className="flex items-center gap-2">
-            <Mug className="h-8 w-8" />
-            <span className="text-xs font-extrabold uppercase tracking-widest text-honey">
-              Right now
-            </span>
-          </div>
-          <p className="mt-1 font-serif text-lg font-semibold leading-snug">
-            Node.js Developer at OZRIT
-          </p>
+          </motion.div>
         </div>
       </div>
     </section>

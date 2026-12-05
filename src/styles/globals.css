@@ -3,81 +3,88 @@
 @tailwind utilities;
 
 @layer base {
+  /* Daytime: a cream poster printed in four inks */
   :root {
-    --paper: 248 241 230;
-    --paper-deep: 240 228 210;
-    --card: 255 251 244;
-    --ink: 59 45 38;
-    --ink-soft: 112 92 79;
-    --line: 226 210 188;
-    --clay: 168 78 43;
-    --clay-soft: 240 205 182;
-    --sage: 84 107 72;
-    --sage-soft: 214 225 199;
-    --honey: 134 90 14;
-    --honey-soft: 246 225 175;
-    --rose: 160 74 74;
-    --rose-soft: 244 211 204;
-    --shadow: 92 60 36;
+    --cream: 247 232 207;
+    --cream-deep: 240 220 186;
+    --card: 252 243 226;
+    --ink: 42 37 34;
+    --ink-soft: 98 84 72;
+    --line: 214 190 152;
+    --outline: 42 37 34;
+    --rust: 164 68 26;
+    --orange: 200 96 42;
+    --orange-soft: 240 200 160;
+    --pine: 31 82 87;
+    --pine-soft: 197 218 205;
+    --mustard: 217 164 43;
+    --mustard-soft: 240 216 150;
+    --mustard-ink: 128 92 12;
+    --snow: 226 196 130;
+    --night: 31 82 87;
     color-scheme: light;
   }
 
-  /* Evening mode: a warm room lit by a single lamp */
+  /* Night: deep pine sky, the same inks glowing warm */
   .dark {
-    --paper: 30 24 20;
-    --paper-deep: 38 30 25;
-    --card: 46 37 31;
-    --ink: 245 233 216;
-    --ink-soft: 196 177 156;
-    --line: 74 60 50;
-    --clay: 236 146 104;
-    --clay-soft: 84 50 36;
-    --sage: 168 189 146;
-    --sage-soft: 52 60 42;
-    --honey: 238 192 104;
-    --honey-soft: 76 58 28;
-    --rose: 232 160 146;
-    --rose-soft: 78 44 42;
-    --shadow: 0 0 0;
+    --cream: 19 39 42;
+    --cream-deep: 23 47 51;
+    --card: 29 55 59;
+    --ink: 246 233 208;
+    --ink-soft: 196 186 166;
+    --line: 54 84 88;
+    --outline: 7 18 20;
+    --rust: 238 140 86;
+    --orange: 222 112 54;
+    --orange-soft: 92 52 32;
+    --pine: 132 190 180;
+    --pine-soft: 36 72 74;
+    --mustard: 233 186 76;
+    --mustard-soft: 84 70 34;
+    --mustard-ink: 236 196 104;
+    --snow: 246 233 208;
+    --night: 33 68 71;
     color-scheme: dark;
   }
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    @apply bg-cream font-sans text-ink antialiased;
     font-size: 1.0625rem;
     line-height: 1.7;
-    /* paper grain + a soft warm glow in the corner */
-    background-image: radial-gradient(
-        1200px 600px at 85% -10%,
-        rgb(var(--honey-soft) / 0.7),
-        transparent 60%
-      ),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.24 0 0 0 0 0.15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-attachment: fixed;
+  }
+
+  /* Print grain over the whole page */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0 0.1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   h1,
   h2,
   h3,
-  .font-serif {
-    font-family: "Fraunces Variable", Georgia, serif;
-    font-variation-settings: "SOFT" 100, "WONK" 0;
-    letter-spacing: -0.01em;
+  h4 {
+    @apply font-display font-normal uppercase;
+    letter-spacing: 0.01em;
   }
 
   ::selection {
-    background: rgb(var(--honey-soft));
-    color: rgb(var(--ink));
+    background: rgb(var(--mustard));
+    color: #2a2522;
   }
 
   :focus-visible {
-    outline: 2.5px dashed rgb(var(--clay));
+    outline: 3px dashed rgb(var(--orange));
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -89,42 +96,61 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-bold transition duration-200 ease-out;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-[3px] border-outline px-6 pb-2 pt-2.5 font-display text-xl tracking-[0.06em] transition duration-200 ease-out;
   }
   .btn-primary {
-    @apply btn bg-clay text-paper shadow-cozy hover:-translate-y-0.5 hover:shadow-lift active:translate-y-0;
+    @apply btn bg-ink text-cream shadow-[4px_4px_0_0_rgb(var(--orange))] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_rgb(var(--orange))] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none;
   }
-  .btn-ghost {
-    @apply btn border-2 border-dashed border-line text-ink hover:border-clay hover:text-clay;
-  }
-
-  .chip {
-    @apply inline-flex items-center rounded-full border border-line bg-card px-3 py-1 text-sm font-semibold text-ink-soft;
+  .btn-secondary {
+    @apply btn bg-card text-ink shadow-retro-sm hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-mustard-soft hover:shadow-retro active:translate-x-0.5 active:translate-y-0.5 active:shadow-none;
   }
 
-  .paper-card {
-    @apply rounded-[1.75rem] border border-line bg-card shadow-cozy;
+  .poster-card {
+    @apply rounded-[22px] border-[3px] border-outline bg-card shadow-retro;
   }
 
-  .eyebrow {
-    @apply inline-flex items-center gap-2 font-sans text-sm font-extrabold uppercase tracking-[0.18em] text-clay;
+  .sticker {
+    @apply inline-flex items-center rounded-full border-[2.5px] border-outline px-4 pb-0.5 pt-1 font-display text-xl tracking-wide text-[#2a2522] shadow-retro-sm;
   }
 
   .field {
-    @apply w-full rounded-2xl border-2 border-line bg-paper/60 px-4 py-3 text-ink transition placeholder:text-ink-soft/70 focus:border-clay focus:outline-none;
+    @apply w-full border-0 border-b-[2.5px] border-dashed border-line bg-transparent px-1 py-2 text-lg text-ink transition placeholder:text-ink-soft/60 focus:border-solid focus:border-orange focus:outline-none focus:ring-0;
   }
 }
 
-/* Scroll reveal: content is visible by default; JS opts in to the animation */
-.js-reveal [data-reveal] {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: var(--reveal-delay, 0ms);
+/* Worn-print texture for big lettering and illustrations */
+.grunge {
+  filter: url(#grunge);
 }
-.js-reveal [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
+
+/* SVG parts that animate around their own centre */
+.svg-center {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.svg-base {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.snowflake {
+  position: absolute;
+  top: -30px;
+  color: rgb(var(--snow));
+  animation: snowfall linear infinite;
+  will-change: transform;
+}
+@keyframes snowfall {
+  to {
+    transform: translate3d(var(--drift), 115vh, 0) rotate(240deg);
+  }
+}
+
+/* Day/night switch: the new theme grows out of the toggle as a circle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -138,8 +164,7 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .js-reveal [data-reveal] {
-    opacity: 1;
-    transform: none;
+  .snowflake {
+    display: none;
   }
 }

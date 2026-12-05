@@ -7,46 +7,69 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        paper: { DEFAULT: token("paper"), deep: token("paper-deep") },
+        cream: { DEFAULT: token("cream"), deep: token("cream-deep") },
         card: token("card"),
         ink: { DEFAULT: token("ink"), soft: token("ink-soft") },
         line: token("line"),
-        clay: { DEFAULT: token("clay"), soft: token("clay-soft") },
-        sage: { DEFAULT: token("sage"), soft: token("sage-soft") },
-        honey: { DEFAULT: token("honey"), soft: token("honey-soft") },
-        rose: { DEFAULT: token("rose"), soft: token("rose-soft") },
+        outline: token("outline"),
+        rust: token("rust"),
+        orange: { DEFAULT: token("orange"), soft: token("orange-soft") },
+        pine: { DEFAULT: token("pine"), soft: token("pine-soft") },
+        mustard: {
+          DEFAULT: token("mustard"),
+          soft: token("mustard-soft"),
+          ink: token("mustard-ink"),
+        },
+        night: token("night"),
       },
       fontFamily: {
-        serif: ['"Fraunces Variable"', "Georgia", "serif"],
+        display: ['"Bebas Neue"', "Impact", "sans-serif"],
         sans: ['"Nunito Variable"', "system-ui", "sans-serif"],
       },
-      borderRadius: {
-        blob: "2rem 2.4rem 2.2rem 2.6rem",
-      },
       boxShadow: {
-        cozy: "0 1px 0 rgb(var(--shadow) / 0.06), 0 10px 30px -12px rgb(var(--shadow) / 0.25)",
-        lift: "0 2px 0 rgb(var(--shadow) / 0.06), 0 22px 40px -16px rgb(var(--shadow) / 0.35)",
+        "retro-sm": "3px 3px 0 0 rgb(var(--outline))",
+        retro: "5px 5px 0 0 rgb(var(--outline))",
+        "retro-lg": "9px 9px 0 0 rgb(var(--outline))",
       },
       screens: { xs: "380px" },
       keyframes: {
-        steam: {
-          "0%": { transform: "translateY(4px)", opacity: "0" },
-          "40%": { opacity: "0.9" },
-          "100%": { transform: "translateY(-10px)", opacity: "0" },
+        twinkle: {
+          "0%, 100%": { opacity: "1", transform: "scale(1)" },
+          "50%": { opacity: "0.35", transform: "scale(0.75)" },
         },
         sway: {
-          "0%, 100%": { transform: "rotate(-3deg)" },
-          "50%": { transform: "rotate(3deg)" },
+          "0%, 100%": { transform: "rotate(-1.6deg)" },
+          "50%": { transform: "rotate(1.6deg)" },
         },
-        float: {
+        bob: {
           "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-8px)" },
+          "50%": { transform: "translateY(-7px)" },
+        },
+        "float-slow": {
+          "0%, 100%": { transform: "translateY(0) rotate(0deg)" },
+          "50%": { transform: "translateY(-6px) rotate(-4deg)" },
+        },
+        steam: {
+          "0%": { opacity: "0", transform: "translateY(14px) scaleX(0.9)" },
+          "35%": { opacity: "1" },
+          "100%": { opacity: "0", transform: "translateY(-22px) scaleX(1.1)" },
+        },
+        "spin-slow": { to: { transform: "rotate(360deg)" } },
+        marquee: { to: { transform: "translateX(-50%)" } },
+        wiggle: {
+          "0%, 100%": { transform: "rotate(-5deg) scale(1.08)" },
+          "50%": { transform: "rotate(5deg) scale(1.08)" },
         },
       },
       animation: {
-        steam: "steam 2.6s ease-out infinite",
-        sway: "sway 6s ease-in-out infinite",
-        float: "float 7s ease-in-out infinite",
+        twinkle: "twinkle 3.2s ease-in-out infinite",
+        sway: "sway 5s ease-in-out infinite",
+        bob: "bob 4s ease-in-out infinite",
+        "float-slow": "float-slow 7s ease-in-out infinite",
+        steam: "steam 3s ease-out infinite",
+        "spin-slow": "spin-slow 22s linear infinite",
+        marquee: "marquee 34s linear infinite",
+        wiggle: "wiggle 0.6s ease-in-out infinite",
       },
     },
   },

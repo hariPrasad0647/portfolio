@@ -1,5 +1,5 @@
 export type Doodle = "coin" | "car" | "receipt" | "chat" | "jar" | "film";
-export type Tint = "clay" | "sage" | "honey" | "rose";
+export type Tint = "orange" | "pine" | "mustard" | "rust";
 
 export type Project = {
   name: string;
@@ -27,7 +27,7 @@ export const PROJECTS: Project[] = [
     ],
     tags: ["Node.js", "Express", "REST APIs", "Razorpay", "Twilio"],
     doodle: "coin",
-    tint: "honey",
+    tint: "mustard",
   },
   {
     name: "Rutur",
@@ -42,7 +42,7 @@ export const PROJECTS: Project[] = [
     ],
     tags: ["Node.js", "Express", "SQL", "WebSockets", "Soketi"],
     doodle: "car",
-    tint: "sage",
+    tint: "pine",
   },
   {
     name: "Finnwal",
@@ -56,7 +56,7 @@ export const PROJECTS: Project[] = [
     ],
     tags: ["Node.js", "REST APIs", "Stripe", "OCR", "Bunny CDN"],
     doodle: "receipt",
-    tint: "clay",
+    tint: "orange",
   },
   {
     name: "Glunity",
@@ -71,7 +71,7 @@ export const PROJECTS: Project[] = [
     ],
     tags: ["Node.js", "Express", "React Native", "MongoDB", "Socket.IO"],
     doodle: "chat",
-    tint: "rose",
+    tint: "rust",
   },
   {
     name: "Devi Pickles",
@@ -82,7 +82,7 @@ export const PROJECTS: Project[] = [
     highlights: ["Checkout with secure payments", "Order confirmation emails"],
     tags: ["Next.js", "Tailwind CSS", "Payments", "Auth"],
     doodle: "jar",
-    tint: "clay",
+    tint: "orange",
     image: "/images/projects/devi1.png",
     links: [
       { label: "Visit site", href: "https://www.devipickles.com" },
@@ -98,43 +98,62 @@ export const PROJECTS: Project[] = [
     highlights: ["Front-end design only, no backend yet"],
     tags: ["Web design", "Landing page"],
     doodle: "film",
-    tint: "sage",
+    tint: "pine",
     links: [
       { label: "View demo", href: "https://cinemastory-forge.vercel.app/" },
     ],
   },
 ];
 
-export const SERVICES: { title: string; body: string; tint: Tint }[] = [
+export type ServiceIcon =
+  | "rocket"
+  | "api"
+  | "card"
+  | "bolt"
+  | "dash"
+  | "wrench";
+
+export const SERVICES: {
+  title: string;
+  body: string;
+  tint: Tint;
+  icon: ServiceIcon;
+}[] = [
   {
     title: "MVPs & web apps",
+    icon: "rocket",
     body: "Take an idea from requirements to a working MERN app you can put in front of users.",
-    tint: "clay",
+    tint: "orange",
   },
   {
     title: "Backend & APIs",
+    icon: "api",
     body: "REST APIs, business logic, auth, and database design that stay tidy as you grow.",
-    tint: "sage",
+    tint: "pine",
   },
   {
     title: "Payments & integrations",
+    icon: "card",
     body: "Razorpay, RazorpayX, Stripe, Cashfree, Twilio, FCM, and other third-party services.",
-    tint: "honey",
+    tint: "mustard",
   },
   {
     title: "Real-time features",
+    icon: "bolt",
     body: "Chat, live status, and notifications with Socket.IO, WebSockets, Pusher, or Soketi.",
-    tint: "rose",
+    tint: "rust",
   },
   {
     title: "Sites & dashboards",
+    icon: "dash",
     body: "Business websites, landing pages, and admin dashboards.",
-    tint: "sage",
+    tint: "pine",
   },
   {
     title: "Fixes & upkeep",
+    icon: "wrench",
     body: "Bug fixing, feature additions, and maintenance for an existing product.",
-    tint: "clay",
+    tint: "orange",
   },
 ];
 

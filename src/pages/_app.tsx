@@ -4,7 +4,7 @@ import { ThemeProvider } from "next-themes";
 
 import Layout from "@/components/layout/layout";
 // Fonts are bundled locally (no request to Google at build or run time)
-import "@fontsource-variable/fraunces/full";
+import "@fontsource/bebas-neue";
 import "@fontsource-variable/nunito";
 import "@/styles/globals.css";
 
