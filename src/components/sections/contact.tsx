@@ -164,9 +164,9 @@ export default function Contact() {
   return (
     <section id="contact" className="py-24 sm:py-32">
       <div className="container-cozy">
-        <SectionTitle eyebrow="Contact" title="Send me a postcard.">
-          Tell me what you&apos;re building, or what&apos;s broken. I usually
-          reply within a day or two.
+        <SectionTitle eyebrow="Contact" title="Get in touch">
+          Send me a message about your project or question. I usually reply
+          within a day or two.
         </SectionTitle>
 
         <Reveal delay={0.1} className="mt-14">
@@ -182,16 +182,16 @@ export default function Contact() {
                 role="status"
               >
                 <MiniMug className="h-24 w-24 animate-bob" />
-                <h3 className="mt-4 text-6xl">Posted! Thank you.</h3>
+                <h3 className="mt-4 text-6xl">Message sent. Thank you!</h3>
                 <p className="mt-2 max-w-sm text-ink-soft">
-                  Your note is on its way. I&apos;ll get back to you soon.
+                  I&apos;ll get back to you soon.
                 </p>
                 <button
                   type="button"
                   className="btn-secondary mt-7"
                   onClick={() => setStatus("idle")}
                 >
-                  Write another
+                  Send another message
                 </button>
               </motion.div>
             ) : (
@@ -207,7 +207,9 @@ export default function Contact() {
                   onSubmit={onSubmit}
                   className="space-y-6 p-6 sm:p-10"
                 >
-                  <p className="font-display text-4xl text-rust">Dear Hari,</p>
+                  <p className="font-display text-4xl text-rust">
+                    Send a message
+                  </p>
                   <div className="grid gap-6 sm:grid-cols-2">
                     <Field
                       id="name"
@@ -259,16 +261,13 @@ export default function Contact() {
                     </p>
                   )}
 
-                  <div className="flex flex-wrap items-center justify-between gap-4">
-                    <p className="font-display text-2xl tracking-wide text-ink-soft">
-                      Warmly, {values.name.trim() || "you"}
-                    </p>
+                  <div className="flex justify-end">
                     <button
                       type="submit"
                       className="btn-primary disabled:cursor-wait disabled:opacity-70"
                       disabled={status === "sending"}
                     >
-                      {status === "sending" ? "Posting…" : "Post it"}
+                      {status === "sending" ? "Sending…" : "Send message"}
                     </button>
                   </div>
                 </form>

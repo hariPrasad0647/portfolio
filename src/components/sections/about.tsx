@@ -20,11 +20,9 @@ export default function About() {
             eyebrow="About me"
             title={
               <>
-                Most of my work
+                Backend-focused
                 <br />
-                happens behind
-                <br />
-                <span className="text-pine">the scenes.</span>
+                <span className="text-pine">full-stack developer.</span>
               </>
             }
           />
@@ -67,10 +65,10 @@ export default function About() {
             <div className="text-center">
               <p className="flex items-center justify-center gap-2 font-display text-lg tracking-[0.3em] text-rust">
                 <StarGlyph className="h-3.5 w-3.5 text-mustard" />
-                Served daily
+                Skills
                 <StarGlyph className="h-3.5 w-3.5 text-mustard" />
               </p>
-              <h3 className="text-5xl sm:text-6xl">The toolbox menu</h3>
+              <h3 className="text-5xl sm:text-6xl">Tools I use</h3>
               <div className="mx-auto mt-2 flex items-center justify-center gap-2">
                 <span className="h-[3px] w-12 rounded-full bg-mustard" />
                 <span className="h-2 w-2 rounded-full bg-orange" />

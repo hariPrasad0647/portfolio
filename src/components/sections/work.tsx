@@ -6,6 +6,7 @@ import { ProjectIcon } from "@/components/art/vintage-icons";
 import { ART, TINT_BG } from "@/components/art/palette";
 import { Star, StarGlyph } from "@/components/art/shapes";
 import { ArrowUpRightIcon } from "@/components/ui/icons";
+import ScreensCarousel from "@/components/ui/screens-carousel";
 import { PROJECTS, type Project, type Tint } from "@/data/content";
 
 const TEXT: Record<Tint, string> = {
@@ -47,7 +48,9 @@ function Poster({ project, index }: { project: Project; index: number }) {
           <Star x={14} y={80} r={3} fill={ART.orange} twinkle delay={0.6} />
         </svg>
 
-        {project.image ? (
+        {project.screens && project.screens.length > 0 ? (
+          <ScreensCarousel name={project.name} screens={project.screens} />
+        ) : project.image ? (
           <div className="absolute inset-x-6 bottom-0 top-12 overflow-hidden rounded-t-lg border-[2.5px] border-b-0 border-[#2A2522] bg-white shadow-[4px_-2px_0_0_#2A2522] transition-transform duration-500 group-hover:-translate-y-1.5 sm:inset-x-10">
             <div className="flex h-5 items-center gap-1.5 border-b-2 border-[#2A2522] bg-[#FCF3E2] px-2">
               <span className="h-2 w-2 rounded-full bg-[#C8602A]" />
@@ -73,10 +76,10 @@ function Poster({ project, index }: { project: Project; index: number }) {
           </div>
         )}
 
-        <span className="absolute left-3 top-3 rounded-full bg-[#2A2522] px-3 pb-0.5 pt-1 font-display text-sm tracking-[0.12em] text-[#F7E8CF]">
+        <span className="absolute left-3 top-3 z-10 rounded-full bg-[#2A2522] px-3 pb-0.5 pt-1 font-display text-sm tracking-[0.12em] text-[#F7E8CF]">
           {project.kind}
         </span>
-        <span className="absolute right-3 top-2.5 font-display text-xl text-[#2A2522]/70">
+        <span className="absolute right-3 top-2.5 z-10 font-display text-xl text-[#2A2522]/70">
           No. {String(index + 1).padStart(2, "0")}
         </span>
       </div>
@@ -142,7 +145,7 @@ export default function Work() {
       className="border-y-[3px] border-dashed border-line bg-cream-deep/60 py-24 sm:py-32"
     >
       <div className="container-cozy">
-        <SectionTitle eyebrow="Selected work" title="Things I've helped build.">
+        <SectionTitle eyebrow="Selected work" title="Projects">
           Most of these are client or company products, so the code is private.
           Here&apos;s what I worked on in each.
         </SectionTitle>

@@ -46,11 +46,10 @@ export default function PageNotFound() {
           Error 404
         </p>
         <h1 className="mt-1 text-6xl leading-[0.9] sm:text-8xl">
-          Lost in the woods.
+          Page not found.
         </h1>
         <p className="mt-4 max-w-md text-lg text-ink-soft">
-          This page wandered off, or it never existed. Let&apos;s get you back
-          somewhere warm.
+          This page doesn&apos;t exist or has moved.
         </p>
         <Link href="/" className="btn-primary group mt-8">
           Back home

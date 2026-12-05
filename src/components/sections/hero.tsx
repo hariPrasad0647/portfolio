@@ -8,10 +8,9 @@ import { ArrowIcon, PinIcon } from "@/components/ui/icons";
 import { EASE } from "@/components/ui/reveal";
 
 const LINES = [
-  { text: "I build warm," },
-  { text: "reliable", accent: true },
-  { text: "backends for" },
-  { text: "busy apps." },
+  { text: "Node.js &" },
+  { text: "full-stack", accent: true },
+  { text: "developer." },
 ];
 
 const fadeUp = (delay: number) => ({

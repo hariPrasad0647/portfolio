@@ -11,6 +11,8 @@ export type Project = {
   doodle: Doodle;
   tint: Tint;
   image?: string;
+  /** Portrait app screenshots, shown as a slideshow on the card. */
+  screens?: string[];
   links?: { label: string; href: string }[];
 };
 
@@ -43,6 +45,14 @@ export const PROJECTS: Project[] = [
     tags: ["Node.js", "Express", "SQL", "WebSockets", "Soketi"],
     doodle: "car",
     tint: "pine",
+    screens: [
+      "/images/projects/rutur/p1.png",
+      "/images/projects/rutur/p2.png",
+      "/images/projects/rutur/p3.png",
+      "/images/projects/rutur/p4.png",
+      "/images/projects/rutur/p5.png",
+      "/images/projects/rutur/p6.png",
+    ],
   },
   {
     name: "Finnwal",
@@ -57,6 +67,12 @@ export const PROJECTS: Project[] = [
     tags: ["Node.js", "REST APIs", "Stripe", "OCR", "Bunny CDN"],
     doodle: "receipt",
     tint: "orange",
+    screens: [
+      "/images/projects/finnwal/p1.png",
+      "/images/projects/finnwal/p2.png",
+      "/images/projects/finnwal/p3.png",
+      "/images/projects/finnwal/p4.png",
+    ],
   },
   {
     name: "Glunity",
@@ -72,6 +88,13 @@ export const PROJECTS: Project[] = [
     tags: ["Node.js", "Express", "React Native", "MongoDB", "Socket.IO"],
     doodle: "chat",
     tint: "rust",
+    screens: [
+      "/images/projects/glunity/p1.png",
+      "/images/projects/glunity/p2.png",
+      "/images/projects/glunity/p3.png",
+      "/images/projects/glunity/p4.png",
+      "/images/projects/glunity/p5.png",
+    ],
   },
   {
     name: "Devi Pickles",
@@ -90,18 +113,21 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    name: "CinemaStory Forge",
-    tagline: "Website design demo",
-    kind: "Design demo",
+    name: "Toolqik",
+    tagline: "Free online developer tools",
+    kind: "My product · Live",
     description:
-      "A design-only demo of a visual direction for a business website. If a client likes it, I build the forms, APIs, and database behind it.",
-    highlights: ["Front-end design only, no backend yet"],
-    tags: ["Web design", "Landing page"],
+      "304 developer tools in one place: generate passwords and keys, hash, encode, decode, and format data right in the browser. No sign-up.",
+    highlights: [
+      "292 of 304 tools run locally, so input stays on the page",
+      "Secure randomness and hashing through the Web Crypto API",
+      "19 categories, including JSON, APIs & webhooks, databases, and regex",
+    ],
+    tags: ["JavaScript", "Web Crypto API", "Developer tools"],
     doodle: "film",
     tint: "pine",
-    links: [
-      { label: "View demo", href: "https://cinemastory-forge.vercel.app/" },
-    ],
+    image: "/images/projects/toolqik.webp",
+    links: [{ label: "Visit site", href: "https://www.toolqik.com" }],
   },
 ];
 

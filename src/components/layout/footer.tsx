@@ -41,9 +41,9 @@ export default function Footer() {
         ))}
         <div className="container-cozy relative py-14">
           <p className="font-display text-[3.4rem] leading-[0.9] sm:text-8xl">
-            Keep it cozy.
+            Have a project in mind?
             <br />
-            <span className="text-[#E8A15F]">Keep shipping.</span>
+            <span className="text-[#E8A15F]">Let&apos;s talk.</span>
           </p>
           <div className="mt-10 flex flex-col gap-8 border-t-2 border-dashed border-[#F7E8CF]/25 pt-8 md:flex-row md:items-center md:justify-between">
             <ul className="flex flex-wrap gap-x-6 gap-y-2 font-display text-xl tracking-[0.08em]">
@@ -75,8 +75,7 @@ export default function Footer() {
             </ul>
           </div>
           <p className="mt-8 text-sm opacity-70">
-            © {new Date().getFullYear()} Hari Prasad · Made with care in
-            Hyderabad
+            © {new Date().getFullYear()} Hari Prasad · Hyderabad, India
           </p>
         </div>
       </div>

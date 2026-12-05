@@ -30,14 +30,13 @@ export default function Journey() {
             eyebrow="Journey"
             title={
               <>
-                Where I&apos;ve
+                Experience &amp;
                 <br />
-                been so far.
+                education
               </>
             }
           >
-            From a B.Tech to shipping backend work for real products. Follow the
-            trail.
+            My work history and education.
           </SectionTitle>
           <Reveal delay={0.15} className="mt-10 hidden w-40 sm:block">
             <RotatingBadge

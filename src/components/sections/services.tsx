@@ -14,9 +14,9 @@ export default function Services() {
   return (
     <section id="services" className="py-24 sm:py-32">
       <div className="container-cozy">
-        <SectionTitle eyebrow="Freelance" title={<>What&apos;s brewing?</>}>
-          Have an idea, a half-built product, or a bug that won&apos;t go away?
-          I&apos;m happy to pick it up.
+        <SectionTitle eyebrow="Services" title="What I can help with">
+          I take on freelance work: new builds, additions to existing products,
+          and bug fixes.
         </SectionTitle>
 
         <ul className="mt-16 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
@@ -54,14 +54,14 @@ export default function Services() {
         <Reveal delay={0.1}>
           <div className="mt-14 flex flex-col items-start justify-between gap-5 rounded-[22px] border-[3px] border-outline bg-[#2A2522] p-7 text-[#F7E8CF] shadow-[6px_6px_0_0_rgb(var(--orange))] dark:bg-[#0A181A] sm:flex-row sm:items-center sm:p-9">
             <p className="font-display text-4xl leading-none sm:text-5xl">
-              Not sure where your
-              <br className="hidden sm:block" /> project fits?
+              Have a project
+              <br className="hidden sm:block" /> in mind?
             </p>
             <Link
               href="/#contact"
               className="btn group border-[#F7E8CF] bg-[#D9A42B] text-[#2A2522] shadow-[4px_4px_0_0_#F7E8CF] hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#F7E8CF]"
             >
-              Tell me about it
+              Contact me
               <ArrowIcon className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
