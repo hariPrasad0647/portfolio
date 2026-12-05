@@ -1,15 +1,14 @@
-
 export const siteMetadata = {
-  title: "Hari Prasad – Full Stack Developer",
+  title: "Hari Prasad – Node.js & Full-Stack Developer",
   author: "Hari Prasad",
   headerTitle: "Hari Prasad",
   description:
-    "Full Stack Developer building websites and web apps with payments, role-based authentication, dashboards, and booking systems.",
+    "Hari Prasad is a Node.js and full-stack (MERN) developer in Hyderabad who builds REST APIs, payment and real-time integrations, and web apps. Available for freelance projects.",
 
   language: "en-us",
   theme: "light",
 
-  siteName: "Hari Prasad Portfolio",
+  siteName: "Hari Prasad",
   siteUrl: "https://www.hari-prasad.site",
 
   siteLogo: "https://www.hari-prasad.site/favicon.ico",
@@ -18,7 +17,7 @@ export const siteMetadata = {
   socialBanner: "https://www.hari-prasad.site/static/homepage.png",
   twitterImage: "https://www.hari-prasad.site/static/homepage.png",
 
-  email: "hariprasad01101@gmail.com",
+  email: "hariprasad0647@gmail.com",
   github: "https://github.com/hariPrasad0647",
   linkedin: "https://www.linkedin.com/in/byrojuhariprasad",
 

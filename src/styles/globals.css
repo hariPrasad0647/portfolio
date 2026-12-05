@@ -3,132 +3,143 @@
 @tailwind utilities;
 
 @layer base {
-  /* Light: warm paper + ink, signal-orange accent */
   :root {
-    --font-display: "Syne Variable";
-    --font-sans: "Manrope Variable";
-    --font-mono: "JetBrains Mono Variable";
-
-    --background: 40 33% 94%;
-    --foreground: 30 10% 8%;
-    --card: 40 30% 97%;
-    --border: 35 15% 80%;
-    --muted: 38 22% 88%;
-    --muted-foreground: 30 6% 38%;
-    --accent: 16 100% 50%;
-    --accent-foreground: 40 33% 97%;
-    --destructive: 0 84% 55%;
-    --destructive-foreground: 0 0% 98%;
+    --paper: 248 241 230;
+    --paper-deep: 240 228 210;
+    --card: 255 251 244;
+    --ink: 59 45 38;
+    --ink-soft: 112 92 79;
+    --line: 226 210 188;
+    --clay: 168 78 43;
+    --clay-soft: 240 205 182;
+    --sage: 84 107 72;
+    --sage-soft: 214 225 199;
+    --honey: 134 90 14;
+    --honey-soft: 246 225 175;
+    --rose: 160 74 74;
+    --rose-soft: 244 211 204;
+    --shadow: 92 60 36;
     color-scheme: light;
   }
 
-  /* Dark: warm ink + cream */
+  /* Evening mode: a warm room lit by a single lamp */
   .dark {
-    --background: 30 8% 5%;
-    --foreground: 40 30% 92%;
-    --card: 30 7% 8%;
-    --border: 30 6% 16%;
-    --muted: 30 6% 11%;
-    --muted-foreground: 35 8% 60%;
-    --accent: 16 100% 56%;
-    --accent-foreground: 30 8% 5%;
-    --destructive: 0 70% 50%;
-    --destructive-foreground: 0 0% 98%;
+    --paper: 30 24 20;
+    --paper-deep: 38 30 25;
+    --card: 46 37 31;
+    --ink: 245 233 216;
+    --ink-soft: 196 177 156;
+    --line: 74 60 50;
+    --clay: 236 146 104;
+    --clay-soft: 84 50 36;
+    --sage: 168 189 146;
+    --sage-soft: 52 60 42;
+    --honey: 238 192 104;
+    --honey-soft: 76 58 28;
+    --rose: 232 160 146;
+    --rose-soft: 78 44 42;
+    --shadow: 0 0 0;
     color-scheme: dark;
   }
 
-  * {
-    @apply border-border;
-  }
-
   html {
-    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply min-h-screen bg-background font-sans text-foreground antialiased;
-    transition: background-color 0.4s ease, color 0.4s ease;
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    /* paper grain + a soft warm glow in the corner */
+    background-image: radial-gradient(
+        1200px 600px at 85% -10%,
+        rgb(var(--honey-soft) / 0.7),
+        transparent 60%
+      ),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.24 0 0 0 0 0.15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-serif {
+    font-family: "Fraunces Variable", Georgia, serif;
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+    letter-spacing: -0.01em;
   }
 
   ::selection {
-    @apply bg-accent text-accent-foreground;
+    background: rgb(var(--honey-soft));
+    color: rgb(var(--ink));
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-background;
+    outline: 2.5px dashed rgb(var(--clay));
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 }
 
 @layer components {
-  /* Small mono label used for section indices, e.g. "(01) — About" */
+  .container-cozy {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-bold transition duration-200 ease-out;
+  }
+  .btn-primary {
+    @apply btn bg-clay text-paper shadow-cozy hover:-translate-y-0.5 hover:shadow-lift active:translate-y-0;
+  }
+  .btn-ghost {
+    @apply btn border-2 border-dashed border-line text-ink hover:border-clay hover:text-clay;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line bg-card px-3 py-1 text-sm font-semibold text-ink-soft;
+  }
+
+  .paper-card {
+    @apply rounded-[1.75rem] border border-line bg-card shadow-cozy;
+  }
+
   .eyebrow {
-    @apply font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground sm:text-xs;
+    @apply inline-flex items-center gap-2 font-sans text-sm font-extrabold uppercase tracking-[0.18em] text-clay;
   }
 
-  .container-x {
-    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
-  }
-
-  .text-outline {
-    -webkit-text-stroke: 1.5px currentColor;
-    color: transparent;
-  }
-
-  .bg-grid {
-    background-image: linear-gradient(
-        to right,
-        hsl(var(--foreground) / 0.07) 1px,
-        transparent 1px
-      ),
-      linear-gradient(
-        to bottom,
-        hsl(var(--foreground) / 0.07) 1px,
-        transparent 1px
-      );
-    background-size: 72px 72px;
-  }
-
-  .bg-grid-accent {
-    background-image: linear-gradient(
-        to right,
-        hsl(var(--accent) / 0.55) 1px,
-        transparent 1px
-      ),
-      linear-gradient(to bottom, hsl(var(--accent) / 0.55) 1px, transparent 1px);
-    background-size: 72px 72px;
+  .field {
+    @apply w-full rounded-2xl border-2 border-line bg-paper/60 px-4 py-3 text-ink transition placeholder:text-ink-soft/70 focus:border-clay focus:outline-none;
   }
 }
 
-/* Film grain overlay — gives the flat colours some texture */
-.grain {
-  pointer-events: none;
-  position: fixed;
-  inset: -50%;
-  z-index: 60;
-  width: 200%;
-  height: 200%;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* Scroll reveal: content is visible by default; JS opts in to the animation */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
 }
-
-.dark .grain {
-  opacity: 0.08;
-}
-
-/* Custom cursor: hide the native one only on fine pointers once JS enables it */
-html.custom-cursor,
-html.custom-cursor * {
-  cursor: none !important;
-}
-html.custom-cursor input,
-html.custom-cursor textarea {
-  cursor: text !important;
+.js-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grain,
-  .animate-spin-slow,
-  .animate-ping2 {
-    animation: none !important;
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
   }
 }

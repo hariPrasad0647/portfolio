@@ -15,8 +15,13 @@ const nextConfig = withBundleAnalyzer({
     ignoreBuildErrors: true,
   },
 
-  images: {
-    domains: ["flagcdn.com"],
+  // The old multi-page site had /about and /projects; send them to the
+  // matching sections of the new single page.
+  async redirects() {
+    return [
+      { source: "/about", destination: "/#about", permanent: true },
+      { source: "/projects", destination: "/#work", permanent: true },
+    ];
   },
 
   webpack: (config) => {

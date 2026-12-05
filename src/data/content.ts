@@ -1,0 +1,223 @@
+export type Doodle = "coin" | "car" | "receipt" | "chat" | "jar" | "film";
+export type Tint = "clay" | "sage" | "honey" | "rose";
+
+export type Project = {
+  name: string;
+  tagline: string;
+  kind: string;
+  description: string;
+  highlights: string[];
+  tags: string[];
+  doodle: Doodle;
+  tint: Tint;
+  image?: string;
+  links?: { label: string; href: string }[];
+};
+
+export const PROJECTS: Project[] = [
+  {
+    name: "GoldPlus",
+    tagline: "Digital gold platform",
+    kind: "Fintech · On Google Play",
+    description:
+      "Backend APIs for digital-gold user and transaction workflows: request validation, business rules, and the external services behind them.",
+    highlights: [
+      "Payment and payout flows wired to financial provider APIs",
+      "Validation and business rules for transactions",
+    ],
+    tags: ["Node.js", "Express", "REST APIs", "Razorpay", "Twilio"],
+    doodle: "coin",
+    tint: "honey",
+  },
+  {
+    name: "Rutur",
+    tagline: "Passenger & driver apps",
+    kind: "Ride-booking · On Google Play",
+    description:
+      "APIs for ride booking, driver and user operations, and the whole trip lifecycle across admin, passenger, and driver apps.",
+    highlights: [
+      "Fixed ride-status sync across all three apps",
+      "Real-time events and the Pusher → Soketi migration",
+      "Parcel flow and wallet history",
+    ],
+    tags: ["Node.js", "Express", "SQL", "WebSockets", "Soketi"],
+    doodle: "car",
+    tint: "sage",
+  },
+  {
+    name: "Finnwal",
+    tagline: "Finance & invoice workflows",
+    kind: "Fintech · On Google Play",
+    description:
+      "Invoice and document-processing workflows, from OCR-based extraction to API handling and payments.",
+    highlights: [
+      "OCR extraction pipeline for invoices",
+      "Stripe payments and Bunny CDN file storage",
+    ],
+    tags: ["Node.js", "REST APIs", "Stripe", "OCR", "Bunny CDN"],
+    doodle: "receipt",
+    tint: "clay",
+  },
+  {
+    name: "Glunity",
+    tagline: "Social networking app",
+    kind: "Freelance · APK demo",
+    description:
+      "A client project with posts, likes, comments, reposts, and profiles, plus real-time chat.",
+    highlights: [
+      "Real-time chat with Socket.IO",
+      "Client state with TanStack Query and Zustand",
+      "Backend deployment support",
+    ],
+    tags: ["Node.js", "Express", "React Native", "MongoDB", "Socket.IO"],
+    doodle: "chat",
+    tint: "rose",
+  },
+  {
+    name: "Devi Pickles",
+    tagline: "Online pickle shop",
+    kind: "Full-stack · Live",
+    description:
+      "A food ordering site with sign-in, secure payments, and automatic order confirmation emails.",
+    highlights: ["Checkout with secure payments", "Order confirmation emails"],
+    tags: ["Next.js", "Tailwind CSS", "Payments", "Auth"],
+    doodle: "jar",
+    tint: "clay",
+    image: "/images/projects/devi1.png",
+    links: [
+      { label: "Visit site", href: "https://www.devipickles.com" },
+      { label: "Code", href: "https://github.com/hariPrasad0647/devipickles" },
+    ],
+  },
+  {
+    name: "CinemaStory Forge",
+    tagline: "Website design demo",
+    kind: "Design demo",
+    description:
+      "A design-only demo of a visual direction for a business website. If a client likes it, I build the forms, APIs, and database behind it.",
+    highlights: ["Front-end design only, no backend yet"],
+    tags: ["Web design", "Landing page"],
+    doodle: "film",
+    tint: "sage",
+    links: [
+      { label: "View demo", href: "https://cinemastory-forge.vercel.app/" },
+    ],
+  },
+];
+
+export const SERVICES: { title: string; body: string; tint: Tint }[] = [
+  {
+    title: "MVPs & web apps",
+    body: "Take an idea from requirements to a working MERN app you can put in front of users.",
+    tint: "clay",
+  },
+  {
+    title: "Backend & APIs",
+    body: "REST APIs, business logic, auth, and database design that stay tidy as you grow.",
+    tint: "sage",
+  },
+  {
+    title: "Payments & integrations",
+    body: "Razorpay, RazorpayX, Stripe, Cashfree, Twilio, FCM, and other third-party services.",
+    tint: "honey",
+  },
+  {
+    title: "Real-time features",
+    body: "Chat, live status, and notifications with Socket.IO, WebSockets, Pusher, or Soketi.",
+    tint: "rose",
+  },
+  {
+    title: "Sites & dashboards",
+    body: "Business websites, landing pages, and admin dashboards.",
+    tint: "sage",
+  },
+  {
+    title: "Fixes & upkeep",
+    body: "Bug fixing, feature additions, and maintenance for an existing product.",
+    tint: "clay",
+  },
+];
+
+export const TOOLBOX: { shelf: string; items: string[] }[] = [
+  {
+    shelf: "Backend & APIs",
+    items: ["Node.js", "Express.js", "REST APIs", "JWT auth"],
+  },
+  { shelf: "Databases", items: ["MongoDB", "MySQL", "PostgreSQL"] },
+  {
+    shelf: "Integrations",
+    items: [
+      "Razorpay",
+      "RazorpayX",
+      "Stripe",
+      "Cashfree",
+      "Twilio",
+      "Firebase Cloud Messaging",
+    ],
+  },
+  {
+    shelf: "Real-time",
+    items: ["Socket.IO", "WebSockets", "Pusher", "Soketi"],
+  },
+  {
+    shelf: "Frontend",
+    items: [
+      "React.js",
+      "JavaScript",
+      "TypeScript",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+      "Bootstrap",
+    ],
+  },
+  {
+    shelf: "Tools & deploys",
+    items: ["Git", "GitHub", "Postman", "Render", "Railway", "PM2"],
+  },
+];
+
+export type JourneyEntry = {
+  when: string;
+  title: string;
+  place: string;
+  href?: string;
+  body: string;
+  kind: "work" | "study";
+  current?: boolean;
+};
+
+export const JOURNEY: JourneyEntry[] = [
+  {
+    when: "Apr 2026 – now",
+    title: "Node.js Developer",
+    place: "OZRIT",
+    href: "https://ozrit.com",
+    body: "I build and maintain backend APIs, business logic, database operations, and third-party integrations, and I fix production issues as they come up.",
+    kind: "work",
+    current: true,
+  },
+  {
+    when: "Oct 2025 – Apr 2026",
+    title: "Software Developer",
+    place: "Hanvitec",
+    href: "https://www.hanvitec.com/",
+    body: "Worked on application features, API and database operations, debugging, and ongoing maintenance.",
+    kind: "work",
+  },
+  {
+    when: "2023 – 2025",
+    title: "Industry-Ready Certification",
+    place: "NxtWave",
+    href: "https://www.ccbp.in/",
+    body: "Full-stack program covering React, JavaScript, Node.js, REST APIs, databases, and auth.",
+    kind: "study",
+  },
+  {
+    when: "2018 – 2022",
+    title: "B.Tech",
+    place: "Balaji Institute of Technology and Science",
+    body: "Graduated in 2022, then moved into software development.",
+    kind: "study",
+  },
+];

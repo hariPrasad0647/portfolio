@@ -1,7 +1,7 @@
 import { NextApiRequest, NextApiResponse } from "next";
 import { ValidationError } from "yup";
 
-import { mailValidationSchema } from "@/components/contact-form/contact-form";
+import { mailValidationSchema } from "@/utility/mail-schema";
 import { rateLimiterApi, getUserId } from "@/utility/rate-limiter";
 import { sendMail } from "@/utility/sendMail";
 
