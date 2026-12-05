@@ -41,6 +41,12 @@ export default function ScreensCarousel({
   const inView = useInView(viewport, { margin: "-15% 0px" });
   const reduceMotion = useReducedMotion();
   const count = screens.length;
+  // Each screenshot's real width/height ratio, so none of them get cropped.
+  const [ratios, setRatios] = useState<number[]>(() => screens.map(() => 0.5));
+  const setRatio = (i: number, r: number) =>
+    setRatios((prev) =>
+      prev[i] === r ? prev : prev.map((v, j) => (j === i ? r : v)),
+    );
 
   const go = useCallback(
     (i: number) => setIndex(((i % count) + count) % count),
@@ -53,7 +59,7 @@ export default function ScreensCarousel({
     const el = slides.current[index];
     if (!vp || !el) return;
     setOffset(vp.clientWidth / 2 - (el.offsetLeft + el.offsetWidth / 2));
-  }, [index]);
+  }, [index, ratios]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useIsoLayoutEffect(measure, [measure]);
   useEffect(() => {
@@ -71,7 +77,7 @@ export default function ScreensCarousel({
     <>
       <div
         ref={viewport}
-        className="absolute inset-x-0 bottom-8 top-11 overflow-hidden"
+        className="absolute inset-x-0 bottom-10 top-12 overflow-hidden"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
@@ -81,7 +87,7 @@ export default function ScreensCarousel({
         aria-label={`${name} screenshots`}
       >
         <motion.div
-          className="flex h-full items-center gap-4 px-4"
+          className="flex h-full items-center gap-2 px-4"
           animate={{ x: offset }}
           transition={{ type: "spring", stiffness: 170, damping: 26 }}
           drag="x"
@@ -108,18 +114,22 @@ export default function ScreensCarousel({
                     : `Show ${name} screenshot ${i + 1} of ${count}`
                 }
                 aria-current={active ? "true" : undefined}
-                className={`relative aspect-[9/19] h-full flex-none overflow-hidden rounded-[14px] border-[2.5px] border-[#2A2522] bg-white transition duration-500 ${
+                style={{ aspectRatio: ratios[i] }}
+                className={`relative h-full flex-none overflow-hidden rounded-[14px] border-[2.5px] border-[#2A2522] bg-white transition duration-500 ${
                   active
                     ? "scale-100 shadow-[4px_4px_0_0_#2A2522]"
-                    : "scale-[0.86] opacity-60 hover:opacity-90"
+                    : "scale-[0.72] opacity-50 hover:opacity-80"
                 }`}
               >
                 <Image
                   src={src}
                   alt=""
                   fill
-                  sizes="160px"
+                  sizes="(min-width: 768px) 260px, 200px"
                   draggable={false}
+                  onLoadingComplete={(img) =>
+                    setRatio(i, img.naturalWidth / img.naturalHeight)
+                  }
                   className="pointer-events-none select-none object-cover object-top"
                 />
               </button>
@@ -129,7 +139,7 @@ export default function ScreensCarousel({
       </div>
 
       {/* Controls */}
-      <div className="absolute inset-x-0 bottom-1.5 flex items-center justify-center gap-3">
+      <div className="absolute inset-x-0 bottom-2 flex items-center justify-center gap-3">
         <button
           type="button"
           onClick={() => go(index - 1)}
@@ -164,6 +174,7 @@ export default function ScreensCarousel({
       <Lightbox
         name={name}
         screens={screens}
+        ratios={ratios}
         index={open}
         onClose={() => setOpen(null)}
         onChange={(i) => {
@@ -178,12 +189,14 @@ export default function ScreensCarousel({
 function Lightbox({
   name,
   screens,
+  ratios,
   index,
   onClose,
   onChange,
 }: {
   name: string;
   screens: string[];
+  ratios: number[];
   index: number | null;
   onClose: () => void;
   onChange: (i: number) => void; // eslint-disable-line no-unused-vars
@@ -231,7 +244,7 @@ function Lightbox({
           <motion.div
             key={screens[index]}
             className="relative h-[min(86vh,820px)] w-auto"
-            style={{ aspectRatio: "9 / 19" }}
+            style={{ aspectRatio: ratios[index] }}
             initial={{ scale: 0.92, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             transition={{ type: "spring", stiffness: 220, damping: 24 }}

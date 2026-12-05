@@ -26,7 +26,9 @@ function Poster({ project, index }: { project: Project; index: number }) {
       }`}
     >
       <div
-        className="relative m-3 mb-0 aspect-[16/10] overflow-hidden rounded-[14px] border-[2.5px] border-outline"
+        className={`relative m-3 mb-0 overflow-hidden rounded-[14px] border-[2.5px] border-outline ${
+          project.screens?.length ? "aspect-square" : "aspect-[16/10]"
+        }`}
         style={{ background: TINT_BG[project.tint] }}
       >
         {/* scattered stars, like the poster */}

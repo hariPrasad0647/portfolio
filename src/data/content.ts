@@ -30,6 +30,19 @@ export const PROJECTS: Project[] = [
     tags: ["Node.js", "Express", "REST APIs", "Razorpay", "Twilio"],
     doodle: "coin",
     tint: "mustard",
+    screens: [
+      "/images/projects/goldplus/p1.png",
+      "/images/projects/goldplus/p2.png",
+      "/images/projects/goldplus/p3.png",
+      "/images/projects/goldplus/p4.png",
+      "/images/projects/goldplus/p5.png",
+    ],
+    links: [
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.goldplus.ai",
+      },
+    ],
   },
   {
     name: "Rutur",
@@ -53,6 +66,12 @@ export const PROJECTS: Project[] = [
       "/images/projects/rutur/p5.png",
       "/images/projects/rutur/p6.png",
     ],
+    links: [
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.rutur.passenger&hl=en_IN",
+      },
+    ],
   },
   {
     name: "Finnwal",
@@ -72,6 +91,12 @@ export const PROJECTS: Project[] = [
       "/images/projects/finnwal/p2.png",
       "/images/projects/finnwal/p3.png",
       "/images/projects/finnwal/p4.png",
+    ],
+    links: [
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.finnwal.android",
+      },
     ],
   },
   {
