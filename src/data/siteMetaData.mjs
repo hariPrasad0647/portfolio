@@ -13,9 +13,9 @@ export const siteMetadata = {
 
   siteLogo: "https://www.hari-prasad.site/favicon.ico",
 
-  image: "https://www.hari-prasad.site/static/homepage.png",
-  socialBanner: "https://www.hari-prasad.site/static/homepage.png",
-  twitterImage: "https://www.hari-prasad.site/static/homepage.png",
+  image: "https://www.hari-prasad.site/static/og-image.jpg",
+  socialBanner: "https://www.hari-prasad.site/static/og-image.jpg",
+  twitterImage: "https://www.hari-prasad.site/static/og-image.jpg",
 
   email: "hariprasad0647@gmail.com",
   github: "https://github.com/hariPrasad0647",

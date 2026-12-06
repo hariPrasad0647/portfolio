@@ -21,7 +21,13 @@ export default function Home() {
           title: "Hari Prasad | Node.js & Full-Stack Developer",
           description: siteMetadata.description,
           images: [
-            { url: siteMetadata.socialBanner, alt: "Hari Prasad, portfolio" },
+            {
+              url: siteMetadata.socialBanner,
+              width: 1200,
+              height: 630,
+              type: "image/jpeg",
+              alt: "Hari Prasad, Node.js & full-stack developer: portfolio preview",
+            },
           ],
           siteName: siteMetadata.siteName,
           type: "website",
